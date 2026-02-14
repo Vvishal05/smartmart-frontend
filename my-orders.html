@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Orders - SmartMart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav></nav>
+    <div class="container" style="margin-top: 50px;">
+        <h2>My Order History</h2>
+        <div id="orders-container"></div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        async function loadMyOrders() {
+            try {
+                const orders = await apiFetch('/orders/my-orders');
+                const container = document.getElementById('orders-container');
+                
+                if(orders.length === 0) {
+                    container.innerHTML = '<p>No orders found.</p>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(o => `
+                                <tr>
+                                    <td>#${o.id}</td>
+                                    <td>${new Date(o.created_at).toLocaleDateString()}</td>
+                                    <td>$${o.total_amount}</td>
+                                    <td><span class="badge badge-${o.order_status}">${o.order_status}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (e) { console.error(e); }
+        }
+        loadMyOrders();
+    </script>
+</body>
+</html>

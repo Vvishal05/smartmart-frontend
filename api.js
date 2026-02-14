@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://YOUR-RENDER-APP-NAME.onrender.com/api';
 
 const apiFetch = async (endpoint, method = 'GET', body = null) => {
     const token = localStorage.getItem('token');
